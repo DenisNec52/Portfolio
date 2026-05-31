@@ -1,0 +1,84 @@
+/* LOADER.CSS — Stili del loader iniziale e inline */
+
+.loader-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-loader);
+  background: var(--color-bg);
+  background-image: var(--gradient-hero);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 200ms ease-out;
+}
+
+.loader-content {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.loader-spinner {
+  position: relative;
+  width: 80px;
+  height: 80px;
+}
+
+.loader-spinner-small {
+  position: relative;
+  width: 32px;
+  height: 32px;
+}
+
+/* Tre cerchi rotanti a velocità differenti per effetto "orbital" */
+.loader-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  animation: spin 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+}
+
+.loader-spinner-small .loader-ring {
+  border-width: 2px;
+}
+
+.loader-ring-1 {
+  border-top-color: var(--color-primary);
+  animation-duration: 1.2s;
+}
+
+.loader-ring-2 {
+  border-right-color: var(--color-accent);
+  animation-duration: 1.6s;
+  animation-direction: reverse;
+  inset: 8px;
+}
+
+.loader-spinner-small .loader-ring-2 {
+  inset: 4px;
+}
+
+.loader-ring-3 {
+  border-bottom-color: var(--color-warm);
+  animation-duration: 2s;
+  inset: 16px;
+}
+
+.loader-text {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  animation: fadeIn 600ms ease-out 200ms both;
+}
+
+.loader-inline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+}

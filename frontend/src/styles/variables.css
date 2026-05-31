@@ -1,0 +1,187 @@
+/* ═══════════════════════════════════════════════════════════════════════════════
+   VARIABLES.CSS — Design system del portfolio
+   ═══════════════════════════════════════════════════════════════════════════════
+
+   Tutte le variabili di stile sono qui. Cambiando un valore in :root,
+   l'intero sito si adatta. Se domani vuoi un tema chiaro o cambiare colore
+   primario, modifica solo questo file.
+
+   Le variabili CSS sono leggibili da JS (per animazioni dinamiche) e supportate
+   da tutti i browser moderni. Sintassi: var(--nome-var) per usarle.
+   ═══════════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ─── COLORI BASE (TEMA SCURO) ─────────────────────────────────────────────
+     Scala di sfondi: dal più scuro (background pagina) al più chiaro (card hover).
+     Costruita matematicamente: ogni livello aumenta luminosità di ~3%.
+  */
+  --color-bg: #0A0A0F;              /* sfondo pagina */
+  --color-bg-elevated: #12121A;     /* card, sezioni elevate */
+  --color-bg-hover: #1A1A24;        /* stati hover */
+  --color-surface: #1E1E2A;         /* surface piatta secondaria */
+  --color-border: #2A2A38;          /* bordi sottili */
+  --color-border-strong: #3A3A48;   /* bordi enfatizzati */
+
+  /* ─── TESTO ───────────────────────────────────────────────────────────────── */
+  --color-text-primary: #F5F5FA;    /* testo principale, alto contrasto */
+  --color-text-secondary: #B4B4C5;  /* testo secondario, descrizioni */
+  --color-text-muted: #7A7A8C;      /* placeholder, label, metadati */
+  --color-text-inverted: #0A0A0F;   /* testo su sfondi chiari/colorati */
+
+  /* ─── COLORI ACCENTO ──────────────────────────────────────────────────────
+     PRIMARY: identità del brand. Usato per CTA, link, focus, navbar.
+     ACCENT: secondaria, per categoria webdev (ciano = "tech")
+     WARM: per categoria industrial (arancio = "fuoco/saldatura")
+  */
+  --color-primary: #6366F1;         /* indigo-500 */
+  --color-primary-hover: #818CF8;   /* indigo-400 (più chiaro per hover) */
+  --color-primary-dark: #4F46E5;    /* indigo-600 */
+  --color-primary-glow: rgba(99, 102, 241, 0.4);  /* per shadow glow */
+
+  --color-accent: #06B6D4;          /* cyan-500, webdev */
+  --color-accent-hover: #22D3EE;    /* cyan-400 */
+
+  --color-warm: #F59E0B;            /* amber-500, industrial */
+  --color-warm-hover: #FBBF24;      /* amber-400 */
+
+  /* ─── COLORI SEMANTICI ────────────────────────────────────────────────────── */
+  --color-success: #10B981;         /* emerald-500 */
+  --color-warning: #F59E0B;         /* amber-500 */
+  --color-danger: #EF4444;          /* red-500 */
+  --color-info: #3B82F6;            /* blue-500 */
+
+  /* ─── GRADIENTI ────────────────────────────────────────────────────────────
+     Usati in Hero, badge, accenti decorativi.
+  */
+  --gradient-primary: linear-gradient(135deg, #6366F1 0%, #06B6D4 100%);
+  --gradient-warm: linear-gradient(135deg, #F59E0B 0%, #EF4444 100%);
+  --gradient-hero: radial-gradient(ellipse at top, rgba(99, 102, 241, 0.15), transparent 60%);
+
+  /* ─── TIPOGRAFIA ──────────────────────────────────────────────────────────
+     Font stack con fallback per garantire rendering anche se Google Fonts
+     non si carica. La 'system-ui' è la font del sistema operativo.
+  */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+
+  /* Scale tipografica (modular scale ratio 1.25). Da mobile-first.
+     Su desktop verranno scalate via media query. */
+  --text-xs: 0.75rem;       /* 12px - micro labels */
+  --text-sm: 0.875rem;      /* 14px - secondary */
+  --text-base: 1rem;        /* 16px - body default */
+  --text-lg: 1.125rem;      /* 18px - large body */
+  --text-xl: 1.25rem;       /* 20px - small headings */
+  --text-2xl: 1.5rem;       /* 24px - h3 */
+  --text-3xl: 1.875rem;     /* 30px - h2 */
+  --text-4xl: 2.25rem;      /* 36px - h1 mobile */
+  --text-5xl: 3rem;         /* 48px - hero mobile */
+  --text-6xl: 3.75rem;      /* 60px - hero desktop */
+  --text-7xl: 4.5rem;       /* 72px - hero XL */
+
+  /* Line heights */
+  --leading-tight: 1.2;
+  --leading-snug: 1.35;
+  --leading-normal: 1.6;
+  --leading-relaxed: 1.75;
+
+  /* Letter spacing */
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.05em;
+
+  /* Font weights */
+  --weight-normal: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+
+  /* ─── SPACING (scala 4px) ──────────────────────────────────────────────────
+     Usata in padding, margin, gap. Coerente con Bootstrap utilities.
+  */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+  --space-20: 5rem;     /* 80px */
+  --space-24: 6rem;     /* 96px */
+  --space-32: 8rem;     /* 128px */
+
+  /* ─── BORDER RADIUS ────────────────────────────────────────────────────────
+     Coerente: piccoli su elementi compatti, medi su card, grandi su hero.
+  */
+  --radius-sm: 0.375rem;    /* 6px - badge, tag */
+  --radius-md: 0.5rem;      /* 8px - input, button */
+  --radius-lg: 0.75rem;     /* 12px - card piccola */
+  --radius-xl: 1rem;        /* 16px - card grande */
+  --radius-2xl: 1.5rem;     /* 24px - hero, sezioni */
+  --radius-full: 9999px;    /* pill, avatar */
+
+  /* ─── SHADOWS ──────────────────────────────────────────────────────────────
+     Sui temi scuri le shadow scure sono inutili (non si vedono).
+     Usiamo shadows con tinta di accento per "glow" effect.
+  */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.5), 0 2px 4px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.5), 0 4px 6px rgba(0, 0, 0, 0.4);
+  --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.6), 0 10px 10px rgba(0, 0, 0, 0.4);
+  --shadow-glow: 0 0 30px var(--color-primary-glow);
+  --shadow-glow-strong: 0 0 50px var(--color-primary-glow);
+
+  /* ─── TRANSIZIONI ──────────────────────────────────────────────────────────
+     Tempi consistenti per tutte le animazioni.
+     ease-out per uscite (più naturali), ease-in-out per loop.
+  */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-spring: 600ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ─── Z-INDEX ──────────────────────────────────────────────────────────────
+     Layer ordering. Tenere lista per non avere conflitti.
+  */
+  --z-base: 0;
+  --z-elevated: 10;
+  --z-sticky: 100;
+  --z-navbar: 200;
+  --z-dropdown: 300;
+  --z-overlay: 400;
+  --z-modal: 500;
+  --z-toast: 600;
+  --z-loader: 999;
+
+  /* ─── LAYOUT ───────────────────────────────────────────────────────────────
+     Container max-width per contenuto leggibile.
+  */
+  --container-max: 1280px;
+  --container-narrow: 720px;     /* per articoli blog, lettura confortevole */
+
+  --navbar-height: 72px;          /* riferimento per scroll-margin-top */
+
+  /* ─── BREAKPOINTS (per riferimento, le media query li ridichiarano) ────── */
+  --bp-sm: 576px;
+  --bp-md: 768px;
+  --bp-lg: 992px;
+  --bp-xl: 1200px;
+  --bp-xxl: 1400px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════
+   RESPONSIVE TIPOGRAFICO
+   Su desktop scaliamo le dimensioni hero/h1 per più impatto visivo.
+   ═══════════════════════════════════════════════════════════════════════════════ */
+@media (min-width: 768px) {
+  :root {
+    --text-4xl: 2.5rem;     /* 40px */
+    --text-5xl: 3.5rem;     /* 56px */
+    --text-6xl: 4.5rem;     /* 72px */
+    --text-7xl: 5.5rem;     /* 88px */
+  }
+}

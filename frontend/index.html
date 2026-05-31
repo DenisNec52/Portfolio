@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         SEO META TAGS
+         Questi sono i dati che vedono Google, social network, link preview.
+         Verranno aggiornati dinamicamente per ogni pagina via React Helmet,
+         ma serve un valore di fallback qui.
+    ═══════════════════════════════════════════════════════════════════ -->
+    <title>Denis Necula — Full-Stack Web Developer & Saldatore Specializzato</title>
+    <meta name="description" content="Portfolio personale di Denis Alexandru Necula. Full-Stack Web Developer (MERN) e Saldatore Specializzato. Torino, Italia." />
+    <meta name="author" content="Denis Alexandru Necula" />
+    <meta name="theme-color" content="#0A0A0F" />
+
+    <!-- Open Graph (Facebook, LinkedIn link preview) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Denis Necula — Portfolio" />
+    <meta property="og:description" content="Full-Stack Web Developer & Saldatore Specializzato" />
+    <meta property="og:locale" content="it_IT" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         FONTS — caricamento via Google Fonts CDN
+         Inter: body text leggibile
+         Space Grotesk: headings con personalità
+         JetBrains Mono: snippet di codice e tag tecnici
+    ═══════════════════════════════════════════════════════════════════ -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         FONT AWESOME 6 (icone)
+         Usato per le classi salvate nelle skill (es. "fab fa-react", "fas fa-fire")
+         Caricato via CDN. Versione 6.5 free, copre 2000+ icone gratuite.
+    ═══════════════════════════════════════════════════════════════════ -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body>
+    <!--
+      Il <div id="root"> è dove React monta l'intera applicazione.
+      main.jsx fa: ReactDOM.createRoot(document.getElementById('root')).render(<App />)
+    -->
+    <div id="root"></div>
+
+    <!--
+      noscript: messaggio mostrato se JS è disabilitato.
+      Senza JS un'app React non funziona, è cortesia avvertire l'utente.
+    -->
+    <noscript>
+      <div style="padding: 2rem; text-align: center; font-family: sans-serif;">
+        Questo sito richiede JavaScript abilitato per funzionare.
+      </div>
+    </noscript>
+
+    <!--
+      Vite in dev sostituisce questo con tutti gli script necessari.
+      In build di produzione viene rimpiazzato con i bundle JS hashati.
+    -->
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

@@ -1,0 +1,202 @@
+/* NOTFOUNDPAGE.CSS */
+
+.notfound-page {
+  min-height: calc(100vh - var(--navbar-height));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-16) 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Sfondo decorativo identico alla hero */
+.notfound-page::before {
+  content: '';
+  position: absolute;
+  top: -10%;
+  left: -10%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, var(--color-primary) 0%, transparent 70%);
+  filter: blur(100px);
+  opacity: 0.3;
+  pointer-events: none;
+  animation: float 25s ease-in-out infinite;
+}
+
+.notfound-page::after {
+  content: '';
+  position: absolute;
+  bottom: -10%;
+  right: -10%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, var(--color-accent) 0%, transparent 70%);
+  filter: blur(100px);
+  opacity: 0.25;
+  pointer-events: none;
+  animation: float 30s ease-in-out infinite reverse;
+}
+
+.notfound-page > .container-app {
+  position: relative;
+  z-index: 1;
+}
+
+/* ─── 404 NUMERO ─────────────────────────────────────────────────────────── */
+
+.notfound-number {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-8);
+  font-family: var(--font-display);
+  font-weight: var(--weight-extrabold);
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.notfound-digit {
+  font-size: clamp(8rem, 25vw, 16rem);
+  background: var(--gradient-primary);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+  position: relative;
+}
+
+/* Animazioni leggermente sfasate sui tre digit per effetto vivente */
+.notfound-digit-1 {
+  animation: float 4s ease-in-out infinite;
+}
+
+.notfound-digit-0 {
+  animation: float 4s ease-in-out infinite;
+  animation-delay: 0.5s;
+  /* Il "0" centrale ha gradient diverso */
+  background: linear-gradient(135deg, var(--color-warm) 0%, var(--color-danger) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ─── TITOLO E TESTO ─────────────────────────────────────────────────────── */
+
+.notfound-title {
+  font-size: var(--text-3xl);
+  margin-bottom: var(--space-3);
+  color: var(--color-text-primary);
+}
+
+@media (min-width: 768px) {
+  .notfound-title {
+    font-size: var(--text-4xl);
+  }
+}
+
+.notfound-text {
+  font-size: var(--text-lg);
+  color: var(--color-text-secondary);
+  max-width: 500px;
+  margin: 0 auto var(--space-8);
+  line-height: var(--leading-relaxed);
+}
+
+/* ─── TERMINALE ──────────────────────────────────────────────────────────── */
+
+.notfound-terminal {
+  max-width: 500px;
+  margin: 0 auto var(--space-10);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-xl);
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+.notfound-terminal-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-bg-elevated);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.notfound-terminal-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.dot-red { background: #FF5F56; }
+.dot-yellow { background: #FFBD2E; }
+.dot-green { background: #27C93F; }
+
+.notfound-terminal-title {
+  margin-left: auto;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.notfound-terminal-body {
+  padding: var(--space-5);
+  color: var(--color-text-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.notfound-terminal-line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  word-break: break-all;
+}
+
+.notfound-terminal-prompt {
+  color: var(--color-success);
+  font-weight: var(--weight-semibold);
+  flex-shrink: 0;
+}
+
+.notfound-terminal-output {
+  color: var(--color-text-muted);
+  margin-left: var(--space-4);
+}
+
+.notfound-terminal-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 14px;
+  background: var(--color-text-primary);
+  margin-left: var(--space-1);
+  animation: blink 1s steps(2) infinite;
+}
+
+/* ─── CTA ────────────────────────────────────────────────────────────────── */
+
+.notfound-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  justify-content: center;
+}
+
+@media (max-width: 575px) {
+  .notfound-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .notfound-actions .btn-hero {
+    justify-content: center;
+  }
+}

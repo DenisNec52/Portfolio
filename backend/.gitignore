@@ -1,0 +1,39 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# .gitignore — file e cartelle che Git NON deve tracciare
+# ═══════════════════════════════════════════════════════════════════════════════
+
+# Dipendenze installate da npm (si ricostruiscono con `npm install`)
+node_modules/
+
+# File di ambiente con SEGRETI: NON devono mai finire su GitHub.
+# Solo .env.example (template pubblico) viene committato.
+.env
+.env.local
+.env.production
+.env.*.local
+
+# Log di runtime
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# File IDE / editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# File sistema operativo
+.DS_Store
+Thumbs.db
+
+# File temporanei upload (se in futuro userai disk storage)
+uploads/
+tmp/
+
+# Coverage test
+coverage/
+.nyc_output/
