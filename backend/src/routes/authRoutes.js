@@ -36,7 +36,8 @@ const loginValidators = [
   body('email')
     .isEmail()
     .withMessage('Email non valida')
-    .normalizeEmail(),         // converte in lowercase + rimuove spazi
+    .trim()
+    .toLowerCase(),            // solo trim spazi + lowercase, NIENTE rimozione punti
   body('password')
     .isString()
     .withMessage('Password obbligatoria')

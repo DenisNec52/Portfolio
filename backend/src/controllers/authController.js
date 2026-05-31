@@ -42,6 +42,13 @@ const {
 const login = asyncHandler(async (req, res) => {
   const { email, password } = req.body;
 
+    // ─── DEBUG TEMPORANEO — rimuovere dopo aver risolto ───
+  console.log('🔬 [LOGIN DEBUG]');
+  console.log('   email ricevuta:', JSON.stringify(email));
+  console.log('   password ricevuta:', JSON.stringify(password));
+  console.log('   lunghezza password:', password?.length);
+  // ─── FINE DEBUG ───
+
   // Trova l'utente per email.
   // .select('+password') include esplicitamente il campo password
   // (che ha select:false nello schema). Senza questo, user.password sarebbe undefined.

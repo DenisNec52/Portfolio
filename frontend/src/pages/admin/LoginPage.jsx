@@ -23,7 +23,7 @@
  * loggato non ha senso mostrarla → redirect.
  */
 
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState,} from 'react';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { motion } from 'framer-motion';
@@ -37,7 +37,6 @@ const LoginPage = () => {
   const location = useLocation();
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
-  const emailRef = useRef(null);
 
   // Determina dove tornare dopo il login: se l'utente è stato dirottato qui da
   // ProtectedRoute, useremo location.state.from per riportarlo dove voleva andare.
@@ -76,8 +75,6 @@ const LoginPage = () => {
       }
       // Svuota la password ma lascia l'email (ricomincia a cliccare il submit)
       setValue('password', '');
-      // Focus indietro al campo email
-      emailRef.current?.focus();
     } finally {
       setSubmitting(false);
     }
@@ -129,25 +126,21 @@ const LoginPage = () => {
               <label htmlFor="email">Email</label>
               <div className="login-input-wrap">
                 <i className="fas fa-envelope login-input-icon"></i>
-                <input
-                  id="email"
-                  type="email"
-                  autoComplete="username"
-                  placeholder="admin@example.com"
-                  className={errors.email ? 'input-error' : ''}
-                  disabled={submitting}
-                  {...register('email', {
-                    required: 'Email obbligatoria',
-                    pattern: {
-                      value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-                      message: 'Email non valida',
-                    },
-                  })}
-                  ref={(e) => {
-                    register('email').ref(e);
-                    emailRef.current = e;
-                  }}
-                />
+                  <input
+                    id="email"
+                    type="email"
+                    autoComplete="username"
+                    placeholder="admin@example.com"
+                    className={errors.email ? 'input-error' : ''}
+                    disabled={submitting}
+                    {...register('email', {
+                      required: 'Email obbligatoria',
+                      pattern: {
+                        value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                        message: 'Email non valida',
+                      },
+                    })}
+                  />
               </div>
               {errors.email && (
                 <span className="form-error">
