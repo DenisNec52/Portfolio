@@ -119,7 +119,7 @@ projectSchema.index({ status: 1, featured: -1, order: 1 });
  * Rigeneriamo lo slug solo quando il titolo cambia O alla creazione.
  * Se qualcuno lo modifica manualmente, rispettiamo la sua scelta.
  */
-projectSchema.pre('validate', async function (next) {
+projectSchema.pre('validate', async function () {
   // Se è nuovo o il titolo è cambiato → rigenera slug
   if (this.isNew || this.isModified('title')) {
     // Se l'utente ha fornito uno slug esplicito, non toccarlo
@@ -142,7 +142,8 @@ projectSchema.pre('validate', async function (next) {
       this.slug = uniqueSlug;
     }
   }
-  next();
+
 });
 
 module.exports = mongoose.model('Project', projectSchema);
+

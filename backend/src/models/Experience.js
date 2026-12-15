@@ -89,16 +89,17 @@ const experienceSchema = new mongoose.Schema(
  * - Se endDate valorizzata, forziamo current a false.
  * Così il frontend può fidarsi del flag senza doppi controlli.
  */
-experienceSchema.pre('validate', function (next) {
+experienceSchema.pre('validate', function () {
   if (this.current) {
     this.endDate = null;
   } else if (this.endDate) {
     this.current = false;
   }
-  next();
+
 });
 
 // Indice su startDate (ordinamento cronologico discendente è la query principale)
 experienceSchema.index({ startDate: -1 });
 
 module.exports = mongoose.model('Experience', experienceSchema);
+

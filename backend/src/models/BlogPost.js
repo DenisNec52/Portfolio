@@ -88,7 +88,7 @@ const blogPostSchema = new mongoose.Schema(
 /**
  * HOOK pre-validate: genera slug + excerpt (se vuoto) + readTime.
  */
-blogPostSchema.pre('validate', async function (next) {
+blogPostSchema.pre('validate', async function () {
   // 1. Slug
   if (this.isNew || this.isModified('title')) {
     if (!this.slug || this.isModified('title')) {
@@ -125,19 +125,21 @@ blogPostSchema.pre('validate', async function (next) {
     this.readTime = Math.max(1, Math.ceil(wordCount / 200));
   }
 
-  next();
+
 });
 
 /**
  * HOOK pre-save: popola publishedAt alla prima pubblicazione.
  */
-blogPostSchema.pre('save', function (next) {
+blogPostSchema.pre('save', function () {
   if (this.isModified('status') && this.status === 'published' && !this.publishedAt) {
     this.publishedAt = new Date();
   }
-  next();
+
 });
 
 blogPostSchema.index({ status: 1, publishedAt: -1 });
 
 module.exports = mongoose.model('BlogPost', blogPostSchema);
+
+

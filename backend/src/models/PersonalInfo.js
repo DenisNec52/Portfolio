@@ -107,16 +107,17 @@ const personalInfoSchema = new mongoose.Schema(
  * NOTA: per UPDATE del documento esistente, il hook non interferisce
  * perché `isNew` è false.
  */
-personalInfoSchema.pre('save', async function (next) {
+personalInfoSchema.pre('save', async function () {
   if (this.isNew) {
     const count = await this.constructor.countDocuments();
     if (count > 0) {
-      return next(new Error('Esiste già un documento PersonalInfo. Usa update invece di create.'));
+      throw new Error('Esiste già un documento PersonalInfo. Usa update invece di create.');
     }
   }
-  next();
+
 });
 
 // Esportiamo anche imageSchema per riutilizzo in altri model.
 module.exports = mongoose.model('PersonalInfo', personalInfoSchema);
 module.exports.imageSchema = imageSchema;
+
