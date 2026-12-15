@@ -85,14 +85,14 @@ const userSchema = new mongoose.Schema(
  * Lo scopo è garantire che la password non finisca mai in DB in chiaro.
  *
  * `this` dentro un hook pre-save è il documento che si sta per salvare.
- * `next()` è la callback: chiamala per proseguire, chiamala con errore per fermare.
+ * Mongoose 9: niente next(); per fermare il salvataggio basta lanciare un errore.
  */
-userSchema.pre('save', async function (next) {
+userSchema.pre('save', async function () {
   // Se il campo password NON è stato modificato, non ri-hashiamo.
   // Motivo: se salviamo il documento dopo aver cambiato solo `lastLogin`,
   // la password è già hashata; ri-hasharla la corromperebbe.
   if (!this.isModified('password')) {
-    return next();
+    return;
   }
 
   try {
@@ -100,9 +100,9 @@ userSchema.pre('save', async function (next) {
     // Bcrypt lo fa automaticamente quando usiamo `bcrypt.hash(password, rounds)`.
     const hashed = await bcrypt.hash(this.password, BCRYPT_ROUNDS);
     this.password = hashed;
-    next();
+
   } catch (err) {
-    next(err);
+    throw err;
   }
 });
 
@@ -150,3 +150,4 @@ userSchema.set('toJSON', {
 const User = mongoose.model('User', userSchema);
 
 module.exports = User;
+
